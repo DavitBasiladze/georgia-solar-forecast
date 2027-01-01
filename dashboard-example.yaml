@@ -1,0 +1,17 @@
+# Native Home Assistant cards; replace entity IDs with your own actual IDs.
+# Add via Manual card editor. The integration does not install or edit dashboards.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Georgia Solar Forecast
+    entities:
+      - sensor.georgia_solar_forecast_batumi_energy_today
+      - sensor.georgia_solar_forecast_batumi_energy_tomorrow
+      - sensor.georgia_solar_forecast_batumi_remaining_energy_today
+      - sensor.georgia_solar_forecast_batumi_current_hour_average_power
+      - sensor.georgia_solar_forecast_batumi_peak_power_today
+      - sensor.georgia_solar_forecast_batumi_peak_hour_today
+      - sensor.georgia_solar_forecast_batumi_mppt_1_energy_today
+      - sensor.georgia_solar_forecast_batumi_mppt_2_energy_today
+      - sensor.georgia_solar_forecast_batumi_amindi_status
+  - type: energy-solar-graph

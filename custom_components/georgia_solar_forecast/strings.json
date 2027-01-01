@@ -1,0 +1,148 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Georgia Solar Forecast",
+        "description": "Select the city and enter each MPPT's total panel nameplate power. Compass azimuth: north 0°, east 90°, south 180°, west 270°. Optional calibration requires both sensors; the binary sensor must be on only when PV output is not curtailed.",
+        "data": {
+          "city": "City",
+          "mppt1_w": "MPPT 1 installed panel power (Wp)",
+          "mppt1_tilt": "MPPT 1 tilt",
+          "mppt1_azimuth": "MPPT 1 compass azimuth",
+          "mppt2_w": "MPPT 2 installed panel power (0 = disabled)",
+          "mppt2_tilt": "MPPT 2 tilt",
+          "mppt2_azimuth": "MPPT 2 compass azimuth",
+          "efficiency": "System efficiency",
+          "amindi_weight": "Amindi adjustment weight (experimental)",
+          "pv_power_entity": "Measured PV power (optional)",
+          "unrestricted_entity": "Unrestricted-production binary sensor (optional)"
+        }
+      },
+      "reconfigure": {
+        "title": "Georgia Solar Forecast",
+        "description": "Select the city and enter each MPPT's total panel nameplate power. Compass azimuth: north 0°, east 90°, south 180°, west 270°. Optional calibration requires both sensors; the binary sensor must be on only when PV output is not curtailed.",
+        "data": {
+          "city": "City",
+          "mppt1_w": "MPPT 1 installed panel power (Wp)",
+          "mppt1_tilt": "MPPT 1 tilt",
+          "mppt1_azimuth": "MPPT 1 compass azimuth",
+          "mppt2_w": "MPPT 2 installed panel power (0 = disabled)",
+          "mppt2_tilt": "MPPT 2 tilt",
+          "mppt2_azimuth": "MPPT 2 compass azimuth",
+          "efficiency": "System efficiency",
+          "amindi_weight": "Amindi adjustment weight (experimental)",
+          "pv_power_entity": "Measured PV power (optional)",
+          "unrestricted_entity": "Unrestricted-production binary sensor (optional)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not obtain an Open-Meteo forecast.",
+      "calibration_pair": "Select both calibration sensors or neither.",
+      "invalid_power_sensor": "Power sensor must report W or kW.",
+      "invalid_city": "Select a supported city."
+    },
+    "abort": {
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "selector": {
+    "city": {
+      "options": {
+        "batumi": "Batumi",
+        "tbilisi": "Tbilisi",
+        "kutaisi": "Kutaisi",
+        "rustavi": "Rustavi",
+        "gori": "Gori",
+        "khashuri": "Khashuri",
+        "poti": "Poti",
+        "kobuleti": "Kobuleti",
+        "zugdidi": "Zugdidi",
+        "telavi": "Telavi",
+        "akhaltsikhe": "Akhaltsikhe",
+        "ozurgeti": "Ozurgeti",
+        "borjomi": "Borjomi",
+        "mestia": "Mestia",
+        "zestafoni": "Zestafoni",
+        "senaki": "Senaki",
+        "marneuli": "Marneuli",
+        "samtredia": "Samtredia",
+        "ureki": "Ureki",
+        "gonio": "Gonio"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "today": {
+        "name": "Energy today"
+      },
+      "tomorrow": {
+        "name": "Energy tomorrow"
+      },
+      "remaining_today": {
+        "name": "Remaining energy today"
+      },
+      "next_hour": {
+        "name": "Energy next hour"
+      },
+      "current_power": {
+        "name": "Current hour average power"
+      },
+      "peak_power": {
+        "name": "Peak power today"
+      },
+      "peak_time": {
+        "name": "Peak hour today"
+      },
+      "mppt1_today": {
+        "name": "MPPT 1 energy today"
+      },
+      "mppt2_today": {
+        "name": "MPPT 2 energy today"
+      },
+      "seven_days": {
+        "name": "Energy next seven days"
+      },
+      "open_meteo_today": {
+        "name": "Open-Meteo baseline today"
+      },
+      "amindi_status": {
+        "name": "Amindi status",
+        "state": {
+          "available": "Available",
+          "partial": "Partial",
+          "unavailable": "Unavailable"
+        }
+      },
+      "amindi_condition": {
+        "name": "Amindi weather (source language)"
+      },
+      "amindi_coverage": {
+        "name": "Amindi hourly coverage"
+      },
+      "calibration": {
+        "name": "Calibration factor"
+      },
+      "last_update": {
+        "name": "Last successful forecast"
+      }
+    }
+  },
+  "services": {
+    "get_forecast": {
+      "name": "Get forecast",
+      "description": "Return hourly forecast data (read-only).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Configuration entry",
+          "description": "Required when multiple entries exist."
+        },
+        "hours": {
+          "name": "Hours",
+          "description": "Number of forecast hours to return."
+        }
+      }
+    }
+  }
+}
