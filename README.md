@@ -61,6 +61,6 @@ python -m compileall -q custom_components tests
 PYTHONPATH=. python tests/live_smoke.py
 ```
 
-Validation: 19 deterministic model tests passed; the live Batumi smoke test joined 168 matching hours from both sources. A separate smoke test loaded the actual integration in Home Assistant Core 2026.12.4 with simulated weather inputs, verified the configuration flow, 16 sensor entities, native Energy forecast response, read-only action and unloading. Run it with Python 3.14 and Home Assistant installed: `PYTHONPATH=. python tests/ha_smoke.py`. Still experimental: field validation with an actual inverter and local Home Assistant installation is required before considering this stable.
+Validation: 19 deterministic model tests passed; the live Batumi smoke test joined 168 matching hours from both sources. A separate smoke test loaded the actual integration in Home Assistant Core 2026.11.3, 2026.12.4 and 2027.1.0b0 with simulated weather inputs, verified the configuration flow, 16 sensor entities, native Energy forecast response, read-only action and unloading. Run it with Python 3.14 and Home Assistant installed: `PYTHONPATH=. python tests/ha_smoke.py`. Still experimental: field validation with an actual inverter and local Home Assistant installation is required before considering this stable.
 
 MIT License.

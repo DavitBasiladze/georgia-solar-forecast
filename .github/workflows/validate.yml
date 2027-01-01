@@ -21,10 +21,13 @@ jobs:
       - run: python -c "import pathlib,json; [json.loads(p.read_text()) for p in pathlib.Path('.').rglob('*.json')]"
   home-assistant:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ha-version: ["2026.11.3", "2026.12.4", "2027.1.0b0"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      - run: pip install homeassistant==2026.12.4
+      - run: pip install "homeassistant==${{ matrix.ha-version }}"
       - run: PYTHONPATH=. python tests/ha_smoke.py
